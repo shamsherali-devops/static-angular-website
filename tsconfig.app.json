@@ -1,4 +1,5 @@
 {
+  "base":"/static-angualar-website/",
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./out-tsc/app",
