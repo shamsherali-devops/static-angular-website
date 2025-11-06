@@ -1,0 +1,27 @@
+name: static angular website
+on:
+  push:
+    branches: [main]
+  
+jobs:
+  build-angular-app: 
+        runs-on: ubuntu-lates
+        steps:
+          - name: checkout
+            uses: actions/checkout@v6-beta
+          - name: nodejs setup
+            uses: actions/setup-node@v6.0.0
+            with:
+                 node-version: 22.x
+                 cache: 'npm'
+          - name: intall dependencies
+            run: npm install --legacy-peer-deps
+          - name: build angular
+            run: npm run build
+          - name: upload build on artifacts
+            uses: actions/upload-artifact@v5.0.0
+            with:
+              name: angular-build
+              path: dist/
+        
+    
